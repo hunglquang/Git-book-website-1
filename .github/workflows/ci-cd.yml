@@ -68,7 +68,7 @@ jobs:
           username: ${{ secrets.SERVER_USER }}
           key: ${{ secrets.SERVER_SSH_KEY }}
           script: |
-            cd /path/to/your/project/on/server
+            cd /home/khanhld/gift-book-website
             git pull origin main
             
             # Khởi động lại bằng Docker Compose
