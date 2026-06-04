@@ -64,6 +64,13 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v3
 
+      - name: Create backend .env file
+        run: |
+          mkdir -p ./backend
+          cat << 'EOF' > ./backend/.env
+          ${{ secrets.BACKEND_ENV }}
+          EOF
+
       - name: Deploy using Docker Compose
         run: |
           # Dừng container cũ nếu có
